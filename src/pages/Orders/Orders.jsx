@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { db } from '../../services/firebase';
 import { collection, query, orderBy, getDocs } from 'firebase/firestore';
 import { useSelector } from 'react-redux';
@@ -93,32 +93,34 @@ function Orders() {
     }
   ];
 
-  useEffect(() => {
+  const fetchOrders = useCallback(async () => {
     if (!user) {
+      setOrders([]);
       setLoading(false);
       return;
     }
 
-    const fetchOrders = async () => {
-      try {
-        const ordersRef = collection(db, 'users', user.uid, 'orders');
-        const q = query(ordersRef, orderBy('createdAt', 'desc'));
-        const querySnapshot = await getDocs(q);
-        
-        const fetchedOrders = querySnapshot.docs.map(doc => ({
-          id: doc.id,
-          data: doc.data()
-        }));
-        setOrders(fetchedOrders);
-      } catch (error) {
-        console.error("Error fetching orders: ", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+    setLoading(true);
+    try {
+      const ordersRef = collection(db, 'users', user.uid, 'orders');
+      const q = query(ordersRef, orderBy('createdAt', 'desc'));
+      const querySnapshot = await getDocs(q);
 
-    fetchOrders();
+      const fetchedOrders = querySnapshot.docs.map(doc => ({
+        id: doc.id,
+        data: doc.data()
+      }));
+      setOrders(fetchedOrders);
+    } catch (error) {
+      console.error("Error fetching orders: ", error);
+    } finally {
+      setLoading(false);
+    }
   }, [user]);
+
+  useEffect(() => {
+    fetchOrders();
+  }, [fetchOrders]);
 
   const handleLoadDemo = () => {
     setOrders(sampleDemoOrders);
@@ -127,8 +129,9 @@ function Orders() {
   };
 
   const handleClearDemo = () => {
-    setOrders([]);
+    // Restore the user's real orders instead of showing an empty list
     setShowingDemo(false);
+    fetchOrders();
   };
 
   return (

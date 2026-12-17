@@ -18,6 +18,9 @@ function Payment() {
 
   const [isProcessing, setIsProcessing] = useState(false);
 
+  // Total actually charged, matching the summary shown to the customer
+  const orderTotal = parseFloat((totalPrice * 1.08).toFixed(2));
+
   // Form states for visual mock
   const [address, setAddress] = useState({
     name: user?.displayName || '',
@@ -64,7 +67,8 @@ function Payment() {
       
       const addDocPromise = addDoc(ordersRef, {
         items: cartItems,
-        amount: totalPrice,
+        amount: orderTotal,
+        subtotal: totalPrice,
         totalQuantity: totalQuantity,
         shippingAddress: address, // Save mock address too!
         createdAt: serverTimestamp()
@@ -237,7 +241,7 @@ function Payment() {
             <hr />
             <div className="summary-total">
               <h3>Order total:</h3>
-              <h3>${(totalPrice * 1.08).toFixed(2)}</h3>
+              <h3>${orderTotal.toFixed(2)}</h3>
             </div>
           </div>
         </div>

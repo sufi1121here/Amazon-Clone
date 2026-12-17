@@ -85,7 +85,7 @@ function Header() {
           <p className="add-fir">Deliver to</p>
           <div className="add-icon">
             <i className="loc fa-solid fa-location-dot"></i>
-            <p className="sec">Pakistan</p>
+            <p className="add-sec">Pakistan</p>
           </div>
         </div>
 

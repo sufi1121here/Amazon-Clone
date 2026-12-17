@@ -76,7 +76,7 @@ function Checkout() {
                     onChange={(e) => handleQuantityChange(item.id, e)}
                     className="checkout-qty-select"
                   >
-                    {[...Array(10).keys()].map((x) => (
+                    {[...Array(Math.max(10, item.quantity)).keys()].map((x) => (
                       <option key={x + 1} value={x + 1}>
                         {x + 1}
                       </option>
