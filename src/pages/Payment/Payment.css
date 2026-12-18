@@ -109,6 +109,12 @@
   margin-bottom: 5px;
 }
 
+.payment-item-qty {
+  font-size: 13px;
+  color: #565959;
+  margin-bottom: 5px;
+}
+
 .payment-card-mock {
   border: 1px solid #e7e7e7;
   padding: 20px;

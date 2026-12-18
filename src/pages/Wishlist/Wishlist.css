@@ -92,6 +92,12 @@
   text-decoration: underline;
 }
 
+.wishlist-item-rating {
+  margin: 4px 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
 .wishlist-item-price {
   font-size: 18px;
   font-weight: 700;

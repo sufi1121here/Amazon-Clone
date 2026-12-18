@@ -95,10 +95,10 @@
   border: 1px solid #d5d9d9;
   border-radius: 8px;
   padding: 20px;
-  width: 250px;
-  position: absolute;
-  right: 40px;
+  width: 280px;
+  max-width: 100%;
   background-color: white;
+  margin-top: 25px;
 }
 
 .buybox-price {
@@ -145,10 +145,7 @@
     flex-direction: column;
   }
   .product-detail-buybox {
-    position: relative;
-    right: auto;
     width: 100%;
-    margin-top: 20px;
   }
 }
 
@@ -267,6 +264,12 @@
 .review-author span {
   font-weight: 500;
   font-size: 14px;
+}
+
+.review-rating {
+  margin: 6px 0;
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
 .review-date {
